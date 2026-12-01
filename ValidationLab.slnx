@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ValidationLab.App/ValidationLab.App.csproj" />
+  <Project Path="ValidationLab.Core/ValidationLab.Core.csproj" />
+  <Project Path="ValidationLab.Tests/ValidationLab.Tests.csproj" />
+</Solution>
