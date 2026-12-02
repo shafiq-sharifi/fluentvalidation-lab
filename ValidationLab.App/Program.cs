@@ -1,68 +1,35 @@
-﻿using FluentValidation;
-using ValidationLab.Core.Exercise1;
+﻿using ValidationLab.App;
 
-var validator = new MemberValidator();
-var member = new Member();
-
-Console.WriteLine("=== Medlemsregistrering ===");
-
-// Läser in och validerar varje egenskap separat.
-ValidateField("Förnamn: ", nameof(Member.FirstName),
-    value => member.FirstName = value);
-
-ValidateField("Efternamn: ", nameof(Member.LastName),
-    value => member.LastName = value);
-
-ValidateField("E-post: ", nameof(Member.Email),
-    value => member.Email = value);
-
-ValidateField("Telefonnummer: ", nameof(Member.PhoneNumber),
-    value => member.PhoneNumber = value);
-
-ValidateField("Postnummer: ", nameof(Member.PostalCode),
-    value => member.PostalCode = value);
-
-ValidateField("Medlemskap (1 = Bas, 2 = Premium, 3 = Student): ",
-    nameof(Member.MembershipType),
-    value => member.MembershipType =
-        (MembershipType)(int.TryParse(value, out var type) ? type : 0));
-
-ValidateField("Ålder: ", nameof(Member.Age),
-    value => member.Age =
-        int.TryParse(value, out var age) ? age : 0);
-
-// Visar att registreringen lyckades.
-Console.ForegroundColor = ConsoleColor.Green;
-Console.WriteLine($"Välkommen, {member.FirstName}!");
-Console.WriteLine("Registreringen lyckades!");
-Console.ResetColor();
-
-// Validerar ett fält i taget.
-void ValidateField(string prompt, string propertyName,
-    Action<string> setValue)
+// Huvudmeny för samtliga övningar.
+while (true)
 {
-    while (true)
+    Console.WriteLine();
+    Console.WriteLine("=== FluentValidation Lab ===");
+    Console.WriteLine("1. Medlemsregistrering");
+    Console.WriteLine("2. Kontoregistrering");
+    Console.WriteLine("0. Avsluta");
+    Console.Write("Välj ett alternativ: ");
+
+    string choice = Console.ReadLine() ?? "";
+
+    switch (choice)
     {
-        Console.Write(prompt);
-        string input = Console.ReadLine() ?? "";
-
-        setValue(input);
-
-        var result = validator.Validate(member,
-            options => options.IncludeProperties(propertyName));
-
-        if (result.IsValid)
-        {
+        case "1":
+            MemberRegistration.Run();
             break;
-        }
 
-        Console.ForegroundColor = ConsoleColor.Red;
+        case "2":
+            AccountRegistration.Run();
+            break;
 
-        foreach (var error in result.Errors)
-        {
-            Console.WriteLine(error.ErrorMessage);
-        }
+        case "0":
+            Console.WriteLine("Programmet avslutas.");
+            return;
 
-        Console.ResetColor();
+        default:
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Ogiltigt val. Försök igen.");
+            Console.ResetColor();
+            break;
     }
 }
