@@ -43,6 +43,34 @@ Följande valideringsregler används:
 
 Lösenordet visas med stjärnor vid inmatning.
 
+## Övning 3 – Personnummervalidering
+
+Användaren kan ange ett svenskt personnummer som
+kontrolleras med egna valideringsregler.
+
+Följande valideringsregler används:
+
+- Personnumret får inte vara tomt.
+- Personnumret måste ha rätt format.
+- Personnumret måste innehålla ett giltigt födelsedatum.
+- Födelsedatumet får inte ligga i framtiden.
+- Kontrollsiffran måste vara korrekt enligt Luhn-algoritmen.
+- Personnummer med 10 eller 12 siffror accepteras.
+- Personnummer med eller utan bindestreck accepteras.
+- Personnummer med plustecken stöds också.
+
+Reguljära uttryck (Regex) används för att kontrollera
+personnumrets format.
+
+Personnumret normaliseras till 10 siffror innan
+kontrollsiffran kontrolleras med Luhn-algoritmen.
+
+Vid giltig inmatning visas ett grönt meddelande.
+Vid felaktig inmatning visas ett rött felmeddelande.
+
+Valideringen kontrollerar personnumrets uppbyggnad,
+inte om personnumret tillhör en registrerad person.
+
 ## Projektstruktur
 
 - ValidationLab.App – Konsolapplikation och användarmeny.
@@ -55,6 +83,8 @@ Lösenordet visas med stjärnor vid inmatning.
 - .NET 10
 - FluentValidation
 - xUnit
+- Regex
+- Luhn-algoritmen
 - Visual Studio Code
 - Git och GitHub
 
@@ -65,6 +95,13 @@ Kör följande kommando i terminalen:
 ```bash
 dotnet run --project ValidationLab.App
 ```
+
+Huvudmenyn innehåller följande alternativ:
+
+1. Medlemsregistrering
+2. Kontoregistrering
+3. Personnummervalidering
+0. Avsluta
 
 ## Bygg projektet
 
@@ -82,10 +119,13 @@ dotnet test
 
 Vid den senaste testkörningen:
 
-- Totalt antal tester: 63
-- Godkända tester: 63
+- Totalt antal tester: 79
+- Godkända tester: 79
 - Misslyckade tester: 0
 - Överhoppade tester: 0
+
+Samtliga 7 manuella tester för övning 3
+genomfördes också med godkänt resultat.
 
 ## Vad jag har lärt mig
 
@@ -95,4 +135,9 @@ Vid den senaste testkörningen:
 - Att hantera felaktig användarinmatning.
 - Att separera ansvar mellan olika klasser.
 - Att skriva enhetstester med Fact och Theory.
+- Att använda Regex för formatkontroll.
+- Att använda Luhn-algoritmen för kontrollsiffror.
+- Att normalisera personnummer.
+- Att validera datum med DateTime.TryParseExact.
+- Att använda statiska klasser och metoder.
 - Att använda Git och GitHub för versionshantering.
