@@ -1,3 +1,4 @@
+using FluentValidation;
 using System.Globalization;
 using System.Text.RegularExpressions;
 namespace ValidationLab.Core.Exercise3;
@@ -101,5 +102,12 @@ public static bool HasValidDate(string pnr)
         DateTimeStyles.None,
         out DateTime birthDate)
         && birthDate <= DateTime.Today;
+}
+// Kontrollerar personnumrets format, födelsedatum och kontrollsiffra.
+public static bool IsValidPersonnummer(string pnr)
+{
+    return HasValidFormat(pnr)
+        && HasValidDate(pnr)
+        && IsValidLuhn(NormalizePnr(pnr));
 }
 }

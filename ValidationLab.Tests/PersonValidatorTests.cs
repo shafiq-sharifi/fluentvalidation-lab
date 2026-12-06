@@ -103,4 +103,20 @@ public void Pnr_ShouldNotHaveError_WhenPlusSignIsUsed(string pnr)
 
     result.ShouldNotHaveAnyValidationErrors();
 }
+// Testar den gemensamma metoden för personnummervalidering.
+[Theory]
+[InlineData("900101-1239", true)]
+[InlineData("19900101-1239", true)]
+[InlineData("19200101+1234", true)]
+[InlineData("900101-1234", false)]
+[InlineData("901332-1239", false)]
+[InlineData("900101-ABCD", false)]
+[InlineData("", false)]
+public void IsValidPersonnummer_ShouldReturnExpectedResult(
+    string pnr, bool expected)
+{
+    bool result = SwedishRules.IsValidPersonnummer(pnr);
+
+    Assert.Equal(expected, result);
+}
 }

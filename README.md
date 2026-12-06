@@ -119,8 +119,8 @@ dotnet test
 
 Vid den senaste testkörningen:
 
-- Totalt antal tester: 79
-- Godkända tester: 79
+- Totalt antal tester: 86
+- Godkända tester: 86
 - Misslyckade tester: 0
 - Överhoppade tester: 0
 
