@@ -15,8 +15,7 @@ public class PersonValidator : AbstractValidator<Person>
             .WithMessage("Personnumret har fel format.")
             .Must(SwedishRules.HasValidDate)
             .WithMessage("Personnumret innehåller ett ogiltigt datum.")
-            .Must(pnr => SwedishRules.IsValidLuhn(
-                SwedishRules.NormalizePnr(pnr)))
+            .Personnummer()
             .WithMessage("Personnumret har en felaktig kontrollsiffra.");
     }
 }

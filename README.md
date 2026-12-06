@@ -70,6 +70,37 @@ Vid felaktig inmatning visas ett rött felmeddelande.
 
 Valideringen kontrollerar personnumrets uppbyggnad,
 inte om personnumret tillhör en registrerad person.
+### Luhn-algoritmen
+
+Luhn-algoritmen används för att kontrollera att personnumrets
+sista siffra är korrekt.
+
+Siffrorna multipliceras växelvis med 2 och 1 från vänster.
+Om resultatet blir större än 9 adderas resultatets siffror.
+Därefter summeras alla värden. Om summan är jämnt delbar
+med 10 är kontrollsiffran giltig.
+
+Exempel: 900101-2385
+
+| Siffra | 9 | 0 | 0 | 1 | 0 | 1 | 2 | 3 | 8 | 5 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Multiplikator | 2 | 1 | 2 | 1 | 2 | 1 | 2 | 1 | 2 | 1 |
+| Resultat | 18 | 0 | 0 | 1 | 0 | 1 | 4 | 3 | 16 | 5 |
+| Justerat värde | 9 | 0 | 0 | 1 | 0 | 1 | 4 | 3 | 7 | 5 |
+
+Summa: 9 + 0 + 0 + 1 + 0 + 1 + 4 + 3 + 7 + 5 = 30.
+
+30 % 10 = 0, vilket innebär att kontrollsiffran är giltig.
+
+### Egen extension-metod
+
+Klassen SwedishRuleExtensions innehåller extension-metoden
+Personnummer(), som gör det möjligt att återanvända
+personnummervalideringen i FluentValidation.
+
+Metoden används i PersonValidator och anropar den statiska
+valideringsmetoden IsValidPersonnummer i SwedishRules.
+
 
 ## Projektstruktur
 
@@ -119,8 +150,12 @@ dotnet test
 
 Vid den senaste testkörningen:
 
-- Totalt antal tester: 86
-- Godkända tester: 86
+-## Testresultat
+
+Vid den senaste testkörningen:
+
+- Totalt antal tester: 94
+- Godkända tester: 94
 - Misslyckade tester: 0
 - Överhoppade tester: 0
 
@@ -141,3 +176,5 @@ genomfördes också med godkänt resultat.
 - Att validera datum med DateTime.TryParseExact.
 - Att använda statiska klasser och metoder.
 - Att använda Git och GitHub för versionshantering.
+- Att skapa egna extension-metoder i FluentValidation.
+- Att skapa återanvändbara valideringsregler.

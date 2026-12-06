@@ -95,13 +95,29 @@ public static bool HasValidDate(string pnr)
         date = fullYear.ToString("D4") + digits.Substring(2, 4);
     }
 
-    return DateTime.TryParseExact(
-        date,
-        "yyyyMMdd",
-        CultureInfo.InvariantCulture,
-        DateTimeStyles.None,
-        out DateTime birthDate)
-        && birthDate <= DateTime.Today;
+    if (!DateTime.TryParseExact(
+    date,
+    "yyyyMMdd",
+    CultureInfo.InvariantCulture,
+    DateTimeStyles.None,
+    out DateTime birthDate))
+{
+    return false;
+}
+
+if (birthDate > DateTime.Today)
+{
+    return false;
+}
+
+// Plustecken används från året då personen fyller 100 år.
+if (pnr.Contains("+") &&
+    DateTime.Today.Year - birthDate.Year < 100)
+{
+    return false;
+}
+
+return true;
 }
 // Kontrollerar personnumrets format, födelsedatum och kontrollsiffra.
 public static bool IsValidPersonnummer(string pnr)

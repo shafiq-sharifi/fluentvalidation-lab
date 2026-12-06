@@ -42,6 +42,8 @@ public void Pnr_ShouldHaveError_WhenFormatIsInvalid(string pnr)
 [InlineData("901301-1234")]
 [InlineData("900232-1234")]
 [InlineData("19900230-1234")]
+[InlineData("20000101+2384")]
+[InlineData("19900101+2385")]
 public void Pnr_ShouldHaveError_WhenDateIsInvalid(string pnr)
 {
     var person = new Person
@@ -73,10 +75,12 @@ public void Pnr_ShouldHaveError_WhenChecksumIsInvalid(string pnr)
 }
 // Kontrollerar att giltiga personnummer accepteras.
 [Theory]
-[InlineData("900101-1239")]
-[InlineData("9001011239")]
-[InlineData("19900101-1239")]
-[InlineData("199001011239")]
+[InlineData("900101-2385")]
+[InlineData("9001012385")]
+[InlineData("19900101-2385")]
+[InlineData("199001012385")]
+[InlineData("20000101-2384")]
+[InlineData("000101-2384")]
 public void Pnr_ShouldNotHaveError_WhenValid(string pnr)
 {
     var person = new Person
@@ -90,8 +94,10 @@ public void Pnr_ShouldNotHaveError_WhenValid(string pnr)
 }
 // Kontrollerar att personnummer med plustecken accepteras.
 [Theory]
-[InlineData("200101+1234")]
-[InlineData("19200101+1234")]
+[InlineData("000101+9801")]
+[InlineData("19000101+9801")]
+[InlineData("19000102+9818")]
+[InlineData("19000103+9809")]
 public void Pnr_ShouldNotHaveError_WhenPlusSignIsUsed(string pnr)
 {
     var person = new Person
@@ -105,11 +111,13 @@ public void Pnr_ShouldNotHaveError_WhenPlusSignIsUsed(string pnr)
 }
 // Testar den gemensamma metoden för personnummervalidering.
 [Theory]
-[InlineData("900101-1239", true)]
-[InlineData("19900101-1239", true)]
-[InlineData("19200101+1234", true)]
-[InlineData("900101-1234", false)]
-[InlineData("901332-1239", false)]
+[InlineData("900101-2385", true)]
+[InlineData("19900101-2385", true)]
+[InlineData("19000101+9801", true)]
+[InlineData("20000101-2384", true)]
+[InlineData("000101-2384", true)]
+[InlineData("900101-2380", false)]
+[InlineData("901332-2385", false)]
 [InlineData("900101-ABCD", false)]
 [InlineData("", false)]
 public void IsValidPersonnummer_ShouldReturnExpectedResult(
