@@ -1,0 +1,32 @@
+{
+    "Customer": {
+        "Name": "Testkund",
+        "Email": "test@example.com",
+        "IsCompany": false,
+        "CompanyName": "",
+        "OrganizationNumber": "",
+        "Address": {
+            "Street": "Testgatan 10",
+            "PostalCode": "415 66",
+            "City": "Göteborg",
+            "Country": "Sverige"
+        }
+    },
+    "Lines": [
+        {
+            "ProductName": "Dator",
+            "Quantity": 2,
+            "UnitPrice": 10000
+        },
+        {
+            "ProductName": "Tangentbord",
+            "Quantity": 2,
+            "UnitPrice": 500
+        },
+        {
+            "ProductName": "Mus",
+            "Quantity": 2,
+            "UnitPrice": 250
+        }
+    ]
+}

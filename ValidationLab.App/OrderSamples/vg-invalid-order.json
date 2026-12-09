@@ -1,0 +1,27 @@
+{
+    "Customer": {
+        "Name": "Testkund",
+        "Email": "test@example.com",
+        "IsCompany": false,
+        "CompanyName": "",
+        "OrganizationNumber": "",
+        "Address": {
+            "Street": "Testgatan 10",
+            "PostalCode": "415 66",
+            "City": "Göteborg",
+            "Country": "Sverige"
+        }
+    },
+    "Lines": [
+        {
+            "ProductName": "Dator",
+            "Quantity": 3,
+            "UnitPrice": 15000
+        },
+        {
+            "ProductName": "Dator",
+            "Quantity": 1,
+            "UnitPrice": 15000
+        }
+    ]
+}

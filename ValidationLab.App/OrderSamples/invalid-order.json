@@ -1,0 +1,27 @@
+{
+    "Customer": {
+        "Name": "",
+        "Email": "felaktig-email",
+        "IsCompany": true,
+        "CompanyName": "",
+        "OrganizationNumber": "",
+        "Address": {
+            "Street": "",
+            "PostalCode": "415 66",
+            "City": "",
+            "Country": "Sverige"
+        }
+    },
+    "Lines": [
+        {
+            "ProductName": "",
+            "Quantity": 0,
+            "UnitPrice": 500
+        },
+        {
+            "ProductName": "Mus",
+            "Quantity": 2,
+            "UnitPrice": -250
+        }
+    ]
+}

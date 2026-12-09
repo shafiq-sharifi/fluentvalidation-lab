@@ -1,5 +1,7 @@
 # FluentValidation Lab
 
+[![.NET CI](https://github.com/shafiq-sharifi/fluentvalidation-lab/actions/workflows/dotnet.yml/badge.svg)](https://github.com/shafiq-sharifi/fluentvalidation-lab/actions/workflows/dotnet.yml)
+
 ## Om projektet
 
 Detta projekt är en övningsuppgift i C# och .NET där
@@ -8,6 +10,16 @@ FluentValidation och automatiserade tester med xUnit.
 
 Syftet är att lära mig att skapa valideringsregler,
 hantera felmeddelanden och testa programmets funktionalitet.
+
+## Översikt över övningarna
+
+| Övning | Innehåll | Tekniker | Status |
+|---|---|---|---|
+| 1 | Medlemsregistrering | Regex, When, IsInEnum | Klar |
+| 2 | Kontoregistrering | Must, Cascade, Equal | Klar |
+| 3 | Personnummervalidering | Luhn, Regex, Extension-metod | Klar |
+| 4 | Webbutiksorder | SetValidator, RuleForEach, When, LINQ, JSON | Klar |
+| 5 | Bibliotekssystemet | ValidateAndThrow, arv, tester | Ej påbörjad |
 
 ## Övning 1 – Medlemsregistrering
 
@@ -70,6 +82,7 @@ Vid felaktig inmatning visas ett rött felmeddelande.
 
 Valideringen kontrollerar personnumrets uppbyggnad,
 inte om personnumret tillhör en registrerad person.
+
 ### Luhn-algoritmen
 
 Luhn-algoritmen används för att kontrollera att personnumrets
@@ -101,6 +114,67 @@ personnummervalideringen i FluentValidation.
 Metoden används i PersonValidator och anropar den statiska
 valideringsmetoden IsValidPersonnummer i SwedishRules.
 
+## Övning 4 – Validering av webbutiksorder
+
+I denna övning valideras en komplett beställning
+från en webbutik med hjälp av FluentValidation.
+
+### Funktioner
+
+- Validering av kunduppgifter och e-postadress.
+- Validering av kundens adress.
+- Validering av underobjekt med SetValidator().
+- Validering av orderrader med RuleForEach().
+- Villkorlig validering av företagskunder med When().
+- Företagsnamn och organisationsnummer måste anges
+  för företagskunder.
+- Minst en orderrad måste finnas.
+- Produktnamn måste anges.
+- Antal produkter måste vara större än 0.
+- Produktpriset får inte vara negativt.
+- Felmeddelanden visar vilken orderrad och
+  egenskap som är felaktig.
+
+### Nästa nivå (VG)
+
+- Orderns totalbelopp får inte överstiga 50 000 kr.
+- Samma produkt får inte förekomma på flera orderrader.
+- LINQ används för att upptäcka dubbla produkter.
+- Beställningar läses in från JSON-filer.
+- Spectre.Console används för färgade resultat.
+
+### JSON-exempel
+
+| Fil | Resultat |
+|---|---|
+| valid-order.json | Giltig beställning på 21 500 kr |
+| invalid-order.json | 9 valideringsfel |
+| vg-invalid-order.json | 2 valideringsfel |
+
+Samtliga tre JSON-exempel har testats manuellt
+med förväntat resultat.
+
+### Exempel på konsolutdata
+
+Exempel på valideringsfel för en ogiltig beställning:
+
+```text
+Customer.Name
+Customer.Email
+Customer.Address.Street
+Customer.Address.City
+Customer.CompanyName
+Customer.OrganizationNumber
+Lines[0].ProductName
+Lines[0].Quantity
+Lines[1].UnitPrice
+```
+
+Vid en giltig beställning visas ett grönt
+bekräftelsemeddelande och orderns totalbelopp.
+
+Vid en ogiltig beställning visas röda
+felmeddelanden som identifierar felaktiga egenskaper.
 
 ## Projektstruktur
 
@@ -116,6 +190,10 @@ valideringsmetoden IsValidPersonnummer i SwedishRules.
 - xUnit
 - Regex
 - Luhn-algoritmen
+- LINQ
+- JSON
+- System.Text.Json
+- Spectre.Console
 - Visual Studio Code
 - Git och GitHub
 
@@ -132,6 +210,7 @@ Huvudmenyn innehåller följande alternativ:
 1. Medlemsregistrering
 2. Kontoregistrering
 3. Personnummervalidering
+4. Validera webbutiksorder
 0. Avsluta
 
 ## Bygg projektet
@@ -150,17 +229,16 @@ dotnet test
 
 Vid den senaste testkörningen:
 
--## Testresultat
-
-Vid den senaste testkörningen:
-
-- Totalt antal tester: 94
-- Godkända tester: 94
+- Totalt antal tester: 113
+- Godkända tester: 113
 - Misslyckade tester: 0
 - Överhoppade tester: 0
 
 Samtliga 7 manuella tester för övning 3
 genomfördes också med godkänt resultat.
+
+Samtliga 3 JSON-exempel för övning 4
+testades manuellt med förväntat resultat.
 
 ## Vad jag har lärt mig
 
@@ -178,3 +256,13 @@ genomfördes också med godkänt resultat.
 - Att använda Git och GitHub för versionshantering.
 - Att skapa egna extension-metoder i FluentValidation.
 - Att skapa återanvändbara valideringsregler.
+- Att validera komplexa objekt med flera underobjekt.
+- Att återanvända validatorer med SetValidator().
+- Att validera listor med RuleForEach().
+- Att skapa villkorliga valideringsregler med When().
+- Att använda LINQ för att upptäcka dubbla produkter.
+- Att beräkna orderns totalbelopp.
+- Att läsa och deserialisera JSON-filer med System.Text.Json.
+- Att använda Spectre.Console för färgade felmeddelanden.
+- Att identifiera fel i specifika orderrader.
+- Att testa komplexa valideringsregler med xUnit.

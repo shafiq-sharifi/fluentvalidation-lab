@@ -8,6 +8,7 @@ while (true)
     Console.WriteLine("1. Medlemsregistrering");
     Console.WriteLine("2. Kontoregistrering");
     Console.WriteLine("3. Personnummervalidering");
+    Console.WriteLine("4. Validera webbutiksorder");
     Console.WriteLine("0. Avsluta");
     Console.Write("Välj ett alternativ: ");
 
@@ -22,8 +23,13 @@ while (true)
         case "2":
             AccountRegistration.Run();
             break;
+            
         case "3":
              PersonRegistration.Run();
+             break;
+
+             case "4":
+            OrderRegistration.Run();
              break;
 
         case "0":
