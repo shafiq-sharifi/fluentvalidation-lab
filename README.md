@@ -19,7 +19,7 @@ hantera felmeddelanden och testa programmets funktionalitet.
 | 2 | Kontoregistrering | Must, Cascade, Equal | Klar |
 | 3 | Personnummervalidering | Luhn, Regex, Extension-metod | Klar |
 | 4 | Webbutiksorder | SetValidator, RuleForEach, When, LINQ, JSON | Klar |
-| 5 | Bibliotekssystemet | ValidateAndThrow, arv, tester | Ej påbörjad |
+| 5 | Bibliotekssystemet | ValidateAndThrow, Include, arv, ISBN-13, LINQ | Klar |
 
 ## Övning 1 – Medlemsregistrering
 
@@ -211,6 +211,7 @@ Huvudmenyn innehåller följande alternativ:
 2. Kontoregistrering
 3. Personnummervalidering
 4. Validera webbutiksorder
+5. Bibliotekssystem
 0. Avsluta
 
 ## Bygg projektet
@@ -229,10 +230,12 @@ dotnet test
 
 Vid den senaste testkörningen:
 
-- Totalt antal tester: 113
-- Godkända tester: 113
+- 
+- Totalt antal tester: 126
+- Godkända tester: 126
 - Misslyckade tester: 0
 - Överhoppade tester: 0
+
 
 Samtliga 7 manuella tester för övning 3
 genomfördes också med godkänt resultat.
@@ -266,3 +269,97 @@ testades manuellt med förväntat resultat.
 - Att använda Spectre.Console för färgade felmeddelanden.
 - Att identifiera fel i specifika orderrader.
 - Att testa komplexa valideringsregler med xUnit.
+
+## Övning 5 – Bibliotekssystem
+
+I denna övning används FluentValidation för att validera
+böcker, tidskrifter och medlemmar i ett bibliotekssystem.
+
+### Funktioner
+
+- Validering av titel, författare och utgivningsår.
+- Validering av ISBN-13 med korrekt kontrollsiffra.
+- Återanvändning av medlemsregler från övning 1.
+- ValidateAndThrow för att förhindra att ogiltiga objekt sparas.
+- Hantering av ValidationException i konsolappen.
+- Svenska felmeddelanden.
+- Automatiska tester med xUnit och TestValidate.
+
+### Nästa nivå (VG)
+
+- Arv genom basklassen LibraryItem.
+- Gemensamma valideringsregler i LibraryItemValidator.
+- Återanvändning av regler med Include().
+- Separata validatorer för Book och Magazine.
+- Kontroll av dubbla ISBN-nummer med LINQ.
+- Valideringsregel för högst fem lånade böcker per medlem.
+
+### Varför FluentValidation ligger i Core
+
+Jag har installerat FluentValidation i ValidationLab.Core
+eftersom validering tillhör programmets affärslogik.
+
+På så sätt kan samma validatorer användas av konsolappen,
+testprojektet och framtida applikationer utan att reglerna
+behöver skrivas om.
+
+Det ger en tydligare separation mellan användargränssnitt
+och affärslogik.
+
+### Jämförelse mellan if-satser och FluentValidation
+
+#### Validering med if-satser
+
+Fördelar:
+- Enkelt att förstå för nybörjare.
+- Kräver inga externa bibliotek.
+- Passar bra för små och enkla kontroller.
+
+Nackdelar:
+- Koden blir längre när antalet regler ökar.
+- Svårare att underhålla och återanvända regler.
+- Validering och affärslogik kan lätt blandas ihop.
+
+#### Validering med FluentValidation
+
+Fördelar:
+- Tydligare och mer strukturerad kod.
+- Valideringsregler samlas i separata klasser.
+- Regler kan återanvändas med Include och SetValidator.
+- Enklare att skriva automatiska tester.
+- Stöd för egna felmeddelanden och komplexa regler.
+
+Nackdelar:
+- Kräver installation av ett externt bibliotek.
+- Kräver tid för att lära sig bibliotekets funktioner.
+- Kan vara onödigt för mycket enkla kontroller.
+
+#### Min slutsats
+
+Jag tycker att if-satser fungerar bra i mindre program
+med få valideringsregler. I större projekt föredrar jag
+FluentValidation eftersom koden blir mer strukturerad,
+lättare att testa och enklare att underhålla.
+
+Genom dessa fem övningar har jag lärt mig hur man
+separerar validering från övrig programlogik och hur
+man skapar återanvändbara valideringsregler.
+
+### Manuella tester för övning 5
+
+| Test | Förväntat resultat | Status |
+|---|---|---|
+| Registrera giltig bok | Boken sparas | Godkänt |
+| Registrera dubbelt ISBN | Felmeddelande visas | Godkänt |
+| Registrera ogiltigt ISBN | Felmeddelande visas | Godkänt |
+| Registrera giltig medlem | Medlemmen sparas | Godkänt |
+| Registrera ogiltig medlem | Felmeddelanden visas | Godkänt |
+| Visa alla böcker | Endast giltiga böcker visas | Godkänt |
+| Visa alla medlemmar | Endast giltiga medlemmar visas | Godkänt |
+
+### Exempel på felmeddelanden
+
+- ISBN-numret finns redan i biblioteket.
+- ISBN måste vara ett giltigt ISBN-13.
+
+Samtliga 7 manuella tester genomfördes med godkänt resultat.
